@@ -1,0 +1,221 @@
+/* ==========================================================================
+   AcreetionOS Project Audit Website — Design Tokens
+   Inspired by acreetionos-code/acreetionos-code.github.io, adapted into an
+   obsidian-slate & emerald audit-grade palette with WCAG AA contrast (>=4.5:1).
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Surfaces (Obsidian-Slate Dark First) --- */
+  --audit-bg-body: #0d1110;
+  --audit-bg-panel: #141a18;
+  --audit-bg-card: #1b2320;
+  --audit-bg-elevated: #222c28;
+  --audit-bg-glass: rgba(18, 24, 22, 0.86);
+  --audit-grid-dot: rgba(255, 255, 255, 0.035);
+
+  /* --- Borders --- */
+  --audit-border-subtle: #26312d;
+  --audit-border-default: #2c3733;
+  --audit-border-strong: #3d4d47;
+
+  /* --- Text Hierarchy (verified >= 5.6:1 on all dark surfaces) --- */
+  --audit-text-bright: #e6efeb;
+  --audit-text-primary: #c7d4ce;
+  --audit-text-muted: #92a69d;
+  --audit-text-inverse: #070b09;
+
+  /* --- Brand Accent (AcreetionOS Emerald) --- */
+  --audit-brand: #2ecc71;
+  --audit-brand-bright: #58d68d;
+  --audit-brand-dim: rgba(46, 204, 113, 0.14);
+  --audit-brand-border: rgba(46, 204, 113, 0.42);
+  --audit-code-bg: rgba(46, 204, 113, 0.11);
+
+  /* --- Semantic Audit Statuses --- */
+  /* Pass / Verified */
+  --audit-pass: #2ecc71;
+  --audit-pass-text: #58d68d;
+  --audit-pass-bg: rgba(46, 204, 113, 0.14);
+  --audit-pass-border: rgba(46, 204, 113, 0.42);
+
+  /* Info / Metric (Storm Blue) */
+  --audit-info: #61afef;
+  --audit-info-text: #61afef;
+  --audit-info-bg: rgba(97, 175, 239, 0.14);
+  --audit-info-border: rgba(97, 175, 239, 0.42);
+
+  /* Warning / In Progress (Flasher Amber) */
+  --audit-warn: #f39c12;
+  --audit-warn-text: #f39c12;
+  --audit-warn-bg: rgba(243, 156, 18, 0.14);
+  --audit-warn-border: rgba(243, 156, 18, 0.45);
+
+  /* Fail / Gap (Coral Red — text variant boosted for >= 5.6:1 AA contrast) */
+  --audit-fail: #d15c64;
+  --audit-fail-text: #ec838a;
+  --audit-fail-bg: rgba(209, 92, 100, 0.15);
+  --audit-fail-border: rgba(209, 92, 100, 0.48);
+
+  /* Governance / Meta (Acreetion Purple — text variant boosted for >= 5.6:1) */
+  --audit-meta: #8e44ad;
+  --audit-meta-accent: #9b59b6;
+  --audit-meta-text: #c78ce3;
+  --audit-meta-bg: rgba(155, 89, 182, 0.16);
+  --audit-meta-border: rgba(155, 89, 182, 0.46);
+
+  /* --- Typography --- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "Fira Code", "Cascadia Code", "JetBrains Mono",
+    "Source Code Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(1.9rem, 4.5vw, 2.6rem);
+
+  /* --- Spacing & Radii --- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* --- Elevation & Motion --- */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --glow-brand: 0 0 16px rgba(46, 204, 113, 0.35);
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --container-max: 1360px;
+}
+
+/* Optional Light Theme Override (maintains >= 5.1:1 WCAG AA contrast) */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --audit-bg-body: #f5f8f6;
+  --audit-bg-panel: #ebf1ed;
+  --audit-bg-card: #ffffff;
+  --audit-bg-elevated: #f0f5f2;
+  --audit-bg-glass: rgba(245, 248, 246, 0.88);
+  --audit-grid-dot: rgba(13, 22, 18, 0.05);
+
+  --audit-border-subtle: #dce5e0;
+  --audit-border-default: #c6d4cd;
+  --audit-border-strong: #9eb3a8;
+
+  --audit-text-bright: #0d1612;
+  --audit-text-primary: #24352d;
+  --audit-text-muted: #465c52;
+  --audit-text-inverse: #ffffff;
+
+  --audit-brand: #157347;
+  --audit-brand-bright: #198754;
+  --audit-brand-dim: rgba(21, 115, 71, 0.1);
+  --audit-brand-border: rgba(21, 115, 71, 0.35);
+  --audit-code-bg: rgba(21, 115, 71, 0.08);
+
+  --audit-pass: #157347;
+  --audit-pass-text: #157347;
+  --audit-pass-bg: rgba(21, 115, 71, 0.1);
+  --audit-pass-border: rgba(21, 115, 71, 0.35);
+
+  --audit-info: #165c96;
+  --audit-info-text: #165c96;
+  --audit-info-bg: rgba(22, 92, 150, 0.1);
+  --audit-info-border: rgba(22, 92, 150, 0.35);
+
+  --audit-warn: #925400;
+  --audit-warn-text: #925400;
+  --audit-warn-bg: rgba(146, 84, 0, 0.1);
+  --audit-warn-border: rgba(146, 84, 0, 0.35);
+
+  --audit-fail: #a62b33;
+  --audit-fail-text: #a62b33;
+  --audit-fail-bg: rgba(166, 43, 51, 0.1);
+  --audit-fail-border: rgba(166, 43, 51, 0.35);
+
+  --audit-meta: #6b3185;
+  --audit-meta-accent: #6b3185;
+  --audit-meta-text: #6b3185;
+  --audit-meta-bg: rgba(107, 49, 133, 0.1);
+  --audit-meta-border: rgba(107, 49, 133, 0.35);
+
+  --shadow-card: 0 4px 16px rgba(13, 22, 18, 0.08);
+  --shadow-hover: 0 10px 24px rgba(13, 22, 18, 0.12);
+  --glow-brand: 0 0 12px rgba(21, 115, 71, 0.25);
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="auto"] {
+    color-scheme: light;
+
+    --audit-bg-body: #f5f8f6;
+    --audit-bg-panel: #ebf1ed;
+    --audit-bg-card: #ffffff;
+    --audit-bg-elevated: #f0f5f2;
+    --audit-bg-glass: rgba(245, 248, 246, 0.88);
+    --audit-grid-dot: rgba(13, 22, 18, 0.05);
+
+    --audit-border-subtle: #dce5e0;
+    --audit-border-default: #c6d4cd;
+    --audit-border-strong: #9eb3a8;
+
+    --audit-text-bright: #0d1612;
+    --audit-text-primary: #24352d;
+    --audit-text-muted: #465c52;
+    --audit-text-inverse: #ffffff;
+
+    --audit-brand: #157347;
+    --audit-brand-bright: #198754;
+    --audit-brand-dim: rgba(21, 115, 71, 0.1);
+    --audit-brand-border: rgba(21, 115, 71, 0.35);
+    --audit-code-bg: rgba(21, 115, 71, 0.08);
+
+    --audit-pass: #157347;
+    --audit-pass-text: #157347;
+    --audit-pass-bg: rgba(21, 115, 71, 0.1);
+    --audit-pass-border: rgba(21, 115, 71, 0.35);
+
+    --audit-info: #165c96;
+    --audit-info-text: #165c96;
+    --audit-info-bg: rgba(22, 92, 150, 0.1);
+    --audit-info-border: rgba(22, 92, 150, 0.35);
+
+    --audit-warn: #925400;
+    --audit-warn-text: #925400;
+    --audit-warn-bg: rgba(146, 84, 0, 0.1);
+    --audit-warn-border: rgba(146, 84, 0, 0.35);
+
+    --audit-fail: #a62b33;
+    --audit-fail-text: #a62b33;
+    --audit-fail-bg: rgba(166, 43, 51, 0.1);
+    --audit-fail-border: rgba(166, 43, 51, 0.35);
+
+    --audit-meta: #6b3185;
+    --audit-meta-accent: #6b3185;
+    --audit-meta-text: #6b3185;
+    --audit-meta-bg: rgba(107, 49, 133, 0.1);
+    --audit-meta-border: rgba(107, 49, 133, 0.35);
+
+    --shadow-card: 0 4px 16px rgba(13, 22, 18, 0.08);
+    --shadow-hover: 0 10px 24px rgba(13, 22, 18, 0.12);
+    --glow-brand: 0 0 12px rgba(21, 115, 71, 0.25);
+  }
+}

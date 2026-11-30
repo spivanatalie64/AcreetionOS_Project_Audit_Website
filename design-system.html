@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System &amp; Color Tokens — AcreetionOS Project Audit</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .ds-header {
+      padding: var(--space-8) 0 var(--space-6);
+      border-bottom: 1px solid var(--audit-border-default);
+      margin-bottom: var(--space-8);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+    .ds-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--audit-brand-bright);
+      margin-bottom: var(--space-2);
+    }
+    .ds-section {
+      margin-bottom: var(--space-12);
+    }
+    .ds-section-title {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--audit-border-default);
+    }
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+    .swatch {
+      background: var(--audit-bg-card);
+      border: 1px solid var(--audit-border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .swatch__color {
+      height: 68px;
+      border-bottom: 1px solid var(--audit-border-subtle);
+    }
+    .swatch__meta {
+      padding: var(--space-3);
+    }
+    .swatch__name {
+      font-weight: 700;
+      color: var(--audit-text-bright);
+      font-size: var(--text-sm);
+    }
+    .swatch__token {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--audit-text-muted);
+      margin-top: 0.2rem;
+    }
+    .ds-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+  </style>
+</head>
+<body>
+  <main class="audit-container">
+    <header class="ds-header">
+      <div>
+        <p class="ds-kicker">Issue #1 &bull; Sprint 1 Design System</p>
+        <h1>AcreetionOS Audit — Color &amp; Token Reference</h1>
+        <p>Obsidian-slate &amp; emerald audit palette inspired by <code>acreetionos-code.github.io</code>.</p>
+      </div>
+      <div class="ds-row">
+        <button id="theme-toggle" class="btn btn--ghost" type="button">Switch to Light Theme</button>
+      </div>
+    </header>
+
+    <section class="ds-section" aria-labelledby="surfaces-heading">
+      <h2 id="surfaces-heading" class="ds-section-title">Surfaces &amp; Borders</h2>
+      <div class="ds-grid">
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--audit-bg-body);"></div>
+          <div class="swatch__meta">
+            <div class="swatch__name">Body Background</div>
+            <div class="swatch__token">--audit-bg-body</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--audit-bg-panel);"></div>
+          <div class="swatch__meta">
+            <div class="swatch__name">Panel / Header</div>
+            <div class="swatch__token">--audit-bg-panel</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--audit-bg-card);"></div>
+          <div class="swatch__meta">
+            <div class="swatch__name">Card Surface</div>
+            <div class="swatch__token">--audit-bg-card</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--audit-bg-elevated);"></div>
+          <div class="swatch__meta">
+            <div class="swatch__name">Elevated Surface</div>
+            <div class="swatch__token">--audit-bg-elevated</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="semantic-heading">
+      <h2 id="semantic-heading" class="ds-section-title">Semantic Audit Accents &amp; Badges</h2>
+      <div class="ds-row" style="margin-bottom: var(--space-5);">
+        <span class="badge badge--pass">Pass / Verified</span>
+        <span class="badge badge--info">Info / Metric</span>
+        <span class="badge badge--warn">Warning / In Progress</span>
+        <span class="badge badge--fail">Fail / Gap</span>
+        <span class="badge badge--meta">Governance / Meta</span>
+      </div>
+      <div class="ds-grid">
+        <div class="kpi-card kpi-card--pass">
+          <span class="kpi-card__label">Checks Verified</span>
+          <span class="kpi-card__value">94%</span>
+        </div>
+        <div class="kpi-card kpi-card--info">
+          <span class="kpi-card__label">Repos Indexed</span>
+          <span class="kpi-card__value">18</span>
+        </div>
+        <div class="kpi-card kpi-card--warn">
+          <span class="kpi-card__label">In Remediation</span>
+          <span class="kpi-card__value">5</span>
+        </div>
+        <div class="kpi-card kpi-card--fail">
+          <span class="kpi-card__label">Open Gaps</span>
+          <span class="kpi-card__value">2</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section" aria-labelledby="buttons-heading">
+      <h2 id="buttons-heading" class="ds-section-title">Buttons &amp; Audit Cards</h2>
+      <div class="ds-row" style="margin-bottom: var(--space-6);">
+        <button class="btn btn--primary" type="button">Primary Emerald</button>
+        <button class="btn btn--ghost" type="button">Ghost Outline</button>
+        <button class="btn btn--secondary" type="button">Secondary Slate</button>
+        <button class="btn btn--info" type="button">Info Action</button>
+        <button class="btn btn--warn" type="button">Warning Action</button>
+        <button class="btn btn--danger" type="button">Gap / Fail Action</button>
+        <button class="btn btn--meta" type="button">Governance</button>
+      </div>
+      <div class="ds-grid">
+        <article class="audit-card audit-card--brand">
+          <header class="audit-card__header">
+            <h3 class="audit-card__title">AUD-001</h3>
+            <span class="badge badge--pass">Verified</span>
+          </header>
+          <div class="audit-card__body">
+            <p>Sample audit card showing emerald border emphasis, <code>monospace</code> headings, and high-contrast body text.</p>
+          </div>
+        </article>
+        <article class="audit-card audit-card--warn">
+          <header class="audit-card__header">
+            <h3 class="audit-card__title">AUD-002</h3>
+            <span class="badge badge--warn">In Progress</span>
+          </header>
+          <div class="audit-card__body">
+            <p>Sample remediation card with amber status accent and consistent card padding.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="js/theme-toggle.js"></script>
+</body>
+</html>
